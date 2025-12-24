@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Expense Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-user-md"></i> Patient Expense Tracker</h1>
+            <p>Manage patient expenses from arrival to treatment completion</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="patients">
+                <i class="fas fa-users"></i> Patients
+            </button>
+            <button class="tab-btn" data-tab="expenses">
+                <i class="fas fa-receipt"></i> Expenses
+            </button>
+            <button class="tab-btn" data-tab="reports">
+                <i class="fas fa-chart-bar"></i> Reports
+            </button>
+        </nav>
+
+        <!-- Patients Tab -->
+        <div id="patients" class="tab-content active">
+            <div class="section">
+                <h2><i class="fas fa-user-plus"></i> Add New Patient</h2>
+                <form id="patientForm" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patientName">Patient Name *</label>
+                            <input type="text" id="patientName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="arrivalDate">Arrival Date *</label>
+                            <input type="date" id="arrivalDate" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="countryOfOrigin">Country of Origin</label>
+                            <input type="text" id="countryOfOrigin">
+                        </div>
+                        <div class="form-group">
+                            <label for="treatmentType">Treatment Type</label>
+                            <input type="text" id="treatmentType">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Patient
+                    </button>
+                </form>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-list"></i> Patient List</h2>
+                <div id="patientsList" class="patients-grid">
+                    <!-- Patients will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Expenses Tab -->
+        <div id="expenses" class="tab-content">
+            <div class="section">
+                <h2><i class="fas fa-plus-circle"></i> Add New Expense</h2>
+                <form id="expenseForm" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expensePatient">Patient *</label>
+                            <select id="expensePatient" required>
+                                <option value="">Select a patient</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="expenseType">Expense Type *</label>
+                            <select id="expenseType" required>
+                                <option value="">Select type</option>
+                                <option value="housing">Housing</option>
+                                <option value="personal">Personal</option>
+                                <option value="treatment">Treatment</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expenseAmount">Amount *</label>
+                            <input type="number" id="expenseAmount" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expenseDate">Expense Date *</label>
+                            <input type="date" id="expenseDate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseDescription">Description</label>
+                        <textarea id="expenseDescription" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Expense
+                    </button>
+                </form>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-list-alt"></i> Recent Expenses</h2>
+                <div id="expensesList" class="expenses-list">
+                    <!-- Expenses will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports" class="tab-content">
+            <div class="section">
+                <h2><i class="fas fa-chart-pie"></i> Patient Expense Reports</h2>
+                <div class="form-group">
+                    <label for="reportPatient">Select Patient</label>
+                    <select id="reportPatient">
+                        <option value="">Select a patient</option>
+                    </select>
+                </div>
+                <div id="reportContent" class="report-content">
+                    <!-- Report will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for patient details -->
+    <div id="patientModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="patientDetails">
+                <!-- Patient details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <span id="notificationText"></span>
+        <button id="closeNotification">&times;</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
